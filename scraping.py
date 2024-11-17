@@ -10,7 +10,7 @@ reddit = praw.Reddit(
 )
 
 # MongoDB setup
-client = MongoClient("mongodb+srv://tasneemsuboh:<Mong01993>@tasneemsuboh.l6oza.mongodb.net/?retryWrites=true&w=majority&appName=TasneemSuboh")  # Connect to local MongoDB
+client = MongoClient("mongodb+srv://tasneemsuboh:Mong01993@tasneemsuboh.l6oza.mongodb.net/?retryWrites=true&w=majority&appName=TasneemSuboh")  # Connect to local MongoDB
 db = client["reddit_data"]  # Database name
 collection = db["posts"]  # Collection name
 
