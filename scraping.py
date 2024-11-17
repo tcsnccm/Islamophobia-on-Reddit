@@ -1,29 +1,39 @@
-import ssl
-import snscrape.modules.twitter as sntwitter
-import pandas as pd
+import praw
+from pymongo import MongoClient
+import datetime
 
-# Creating an unverified SSL context
-context = ssl._create_unverified_context()
+# Reddit API credentials
+reddit = praw.Reddit(
+    client_id="Lk9wXwQCfW1V-2mUStiTqQ",  # Your client_id
+    client_secret="1XxfuTYsPru2II1b5KhaO_sdJ-tUIA",  # Your client_secret
+    user_agent="MyRedditScraper/0.1 by yasmean03"  # Your user agent
+)
 
-# Defining the search query
-query = 'Palestinian AND "terrorist" since:2023-10-07 lang:en'
+# MongoDB setup
+client = MongoClient("mongodb://localhost:27017/")  # Connect to local MongoDB
+db = client["reddit_data"]  # Database name
+collection = db["posts"]  # Collection name
 
-# Collecting the tweets
-tweets = []
-for i, tweet in enumerate(sntwitter.TwitterSearchScraper(query).get_items()):
-    if i > 5000:  # Limit to 5000 tweets
-        break
-    tweets.append({
-        'tweet_id': tweet.id,
-        'text': tweet.content,
-        'created_at': tweet.date,
-        'username': tweet.username
-    })
+# Search query and parameters
+query = "terrorism AND islamophobia"
+subreddit = reddit.subreddit("all")  # Search across all subreddits
 
-# Converting textual data to DataFrame
-df = pd.DataFrame(tweets)
+# Scrape posts
+posts = []
+for post in subreddit.search(query, sort="new", limit=5000):
+    post_data = {
+        "post_id": post.id,
+        "title": post.title,
+        "body": post.selftext,  # Full text of the post (if any)
+        "created_date": datetime.datetime.fromtimestamp(post.created_utc),
+        "author": str(post.author),  # Username of the author
+        "subreddit": post.subreddit.display_name,  # Subreddit name
+    }
+    posts.append(post_data)
 
-# Saving the textual data to CSV
-df.to_csv('anti_palestinian_tweets.csv', index=False)
-
-print(f"Collected {len(tweets)} tweets that could be expressing anti-Palestinian sentiment")
+# Insert scraped data into MongoDB
+if posts:
+    collection.insert_many(posts)
+    print(f"{len(posts)} posts have been stored in MongoDB.")
+else:
+    print("No posts found for the given query.")
