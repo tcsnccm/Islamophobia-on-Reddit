@@ -15,7 +15,7 @@ db = client["reddit_data"]  # Database name
 collection = db["posts"]  # Collection name
 
 # Search query and parameters
-query = "palestinian AND terrorist"
+query = "islam"
 subreddit = reddit.subreddit("all")  # Search across all subreddits
 
 # Scrape posts
