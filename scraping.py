@@ -1,7 +1,6 @@
 import praw
 from pymongo import MongoClient
 import datetime
-import time  # Import time module to use sleep()
 
 # Reddit API credentials
 reddit = praw.Reddit(
@@ -31,9 +30,6 @@ for post in subreddit.search(query, sort="new", limit=5000):
         "subreddit": post.subreddit.display_name,  # Subreddit name
     }
     posts.append(post_data)
-    
-    # Delay between requests (1 second)
-    time.sleep(1)  # Adjust this delay if needed (e.g., 1 second)
 
 # Insert scraped data into MongoDB
 if posts:
