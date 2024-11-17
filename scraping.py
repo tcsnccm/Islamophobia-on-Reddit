@@ -1,5 +1,3 @@
-pip install snscrape pandas
-
 import snscrape.modules.twitter as sntwitter
 import pandas as pd
 
