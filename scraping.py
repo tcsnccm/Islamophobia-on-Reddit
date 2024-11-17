@@ -21,7 +21,7 @@ for i, tweet in enumerate(sntwitter.TwitterSearchScraper(query).get_items()):
 # Converting textual data to DataFrame
 df = pd.DataFrame(tweets)
 
-# Save to CSV
+# Saving the textual data to CSV
 df.to_csv('anti_palestinian_tweets.csv', index=False)
 
-print(f"Collected {len(tweets)} tweets")
+print(f"Collected {len(tweets)} tweets that could be expressing anti-Palestinian sentiment")
