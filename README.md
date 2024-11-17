@@ -1,17 +1,30 @@
-# DE---Assignment-1
-This dataset includes 5000+ posts from reddit that could potentially
-contain Islamophobic speech and/or sentiment. The keywords used in the search query
-include islam, muslim, terrorism, terrorist, palestine, and palestinian.
+#Islamophobia-on-Reddit #Tasneem-Suboh #20238075
 
-The features are the post title, post body, the date the post was created,
-the user id of the poster, and the subreddit the post was submitted to.
+This dataset includes **6458 posts** from Reddit that could potentially contain Islamophobic speech and/or sentiment.
+The keywords used in the search query include islam, muslim, terrorism, and terrorist.
+Data collected on 17/11/2024.
 
-This dataset can be used to train machine learning models in applications such as hate speech detection,
-social media moderation, sentiment analysis, and more.
+**Variables:**
+- Post title
+- Post body
+- User ID
+- Subreddit
+- Date created
 
-The textual data was scraped from Reddit using the python library praw
-and ulpoaded onto my personal cluster on MongoDB cloud.
+**Use Cases:**
+- Sentiment analysis
+- Hate speech detection
+- Social media moderation
+- Online political campaigns
 
-To run this code, first clone the repository to your local machine. Now, replace my MongoDB
-credentials in the script with your own by providing your MongoDB connection URI in the script, replacing the placeholder values.
-Then, create a codespace on main and install praw and pymongo, and run the scraping.py script.
+**Script:**
+scraping.py contains a Python script that imports the **praw** library that allows for simple access of Reddit API.
+The script calls the **pymongo** library to store data on MongoDB.
+
+**Instructions:**
+- Clone the repository to local server
+- Replace MongoDB connection URI in scraping.py with local connection
+- Optional: replace keywords in the query input
+- Create a codespace on main
+- Install praw and pymongo
+- Run the scraping.py script
