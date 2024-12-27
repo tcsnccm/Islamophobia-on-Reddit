@@ -1,15 +1,16 @@
 import nltk
+import re
 from nltk.corpus import stopwords
-from nltk.tokenize import word_tokenize
-from nltk.stem import WordNetLemmatizer
 from wordcloud import WordCloud
 from pymongo import MongoClient
 from collections import Counter
 from spellchecker import SpellChecker
+from nltk.tokenize import word_tokenize
+from nltk.stem import WordNetLemmatizer
 import string
 import matplotlib.pyplot as plt
 
-# Download required resources
+# Download NLTK resources
 nltk.download('stopwords')
 nltk.download('punkt')
 nltk.download('wordnet')
@@ -25,18 +26,18 @@ data = list(collection.find({}, {"title": 1, "body": 1, "_id": 0}))
 # Combine title and body of each post into one text field
 textual_data = " ".join([f"{doc.get('title', '')} {doc.get('body', '')}" for doc in data])
 
-# Tokenize the text into words
+# Tokenize the text (split into words)
 words = word_tokenize(textual_data)
 
-# Initialize the stopwords and punctuation
-stop_words = set(stopwords.words('english'))
-punctuation = set(string.punctuation)
+# Remove punctuation and numbers
+words = [word.lower() for word in words if word.isalpha()]
 
-# Remove stopwords and punctuation, and convert words to lowercase
-cleaned_words = [word.lower() for word in words if word.lower() not in stop_words and word not in punctuation]
+# Remove stopwords
+stop_words = set(stopwords.words('english'))
+words = [word for word in words if word not in stop_words]
 
 # Count word frequencies
-word_counts = Counter(cleaned_words)
+word_counts = Counter(words)
 
 # Get the 10 most common words
 most_common_words = word_counts.most_common(10)
@@ -44,47 +45,46 @@ print("10 Most Frequent Words:")
 for word, freq in most_common_words:
     print(f"{word}: {freq}")
 
-# Print the count of unique words
-unique_words_count = len(set(cleaned_words))
-print(f"Unique Words Count (before lemmatization): {unique_words_count}")
+# Unique word count before lemmatization
+print(f"Unique Words Count (before lemmatization): {len(word_counts)}")
 
-# Initialize the spell checker
-spell = SpellChecker()
-
-# Replace all typos with the correct word
-corrected_words = [spell.correction(word) for word in cleaned_words]
-
-# Apply Lemmatization
+# Initialize the lemmatizer
 lemmatizer = WordNetLemmatizer()
-lemmatized_words = [lemmatizer.lemmatize(word) for word in corrected_words]
 
-# Count word frequencies after lemmatization
+# Lemmatize the words
+lemmatized_words = [lemmatizer.lemmatize(word) for word in words]
+
+# Count lemmatized word frequencies
 lemmatized_word_counts = Counter(lemmatized_words)
 
-# Get the 10 most common words after lemmatization
-most_common_lemmatized_words = lemmatized_word_counts.most_common(10)
-print("10 Most Frequent Words (after Lemmatization):")
-for word, freq in most_common_lemmatized_words:
-    print(f"{word}: {freq}")
+# Unique word count after lemmatization
+print(f"Unique Words Count (after lemmatization): {len(lemmatized_word_counts)}")
 
-# Print the count of unique words after lemmatization
-unique_words_count_after_lemmatization = len(set(lemmatized_words))
-print(f"Unique Words Count (after lemmatization): {unique_words_count_after_lemmatization}")
-
-# Generate a word cloud for lemmatized text
+# Generate a word cloud
 wordcloud = WordCloud(width=800, height=400, background_color='white').generate(" ".join(lemmatized_words))
 
 # Display the word cloud
 plt.figure(figsize=(10, 6))
 plt.imshow(wordcloud, interpolation='bilinear')
 plt.axis('off')
-plt.savefig("word_cloud_lemmatized.png")  # Save as an image
+plt.savefig("word_cloud.png")  # Save as an image
 
-# Create a bar chart for lemmatized text
-words, frequencies = zip(*most_common_lemmatized_words)
+# Extract words and frequencies for the chart
+words, frequencies = zip(*most_common_words)
+
+# Create a bar chart
 plt.figure(figsize=(10, 6))
 plt.bar(words, frequencies, color='skyblue')
-plt.title('Top 10 Most Frequent Lemmatized Words')
+plt.title('Top 10 Most Frequent Words')
 plt.xlabel('Words')
 plt.ylabel('Frequency')
-plt.savefig("bar_chart_lemmatized.png")  # Save as an image
+plt.savefig("bar_chart.png")  # Save as an image
+
+# Initialize spell checker
+spell = SpellChecker()
+
+# Identify misspelled words
+misspelled_words = spell.unknown(words)
+
+print("Potential Spelling Mistakes:")
+print(list(misspelled_words))
