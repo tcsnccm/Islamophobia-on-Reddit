@@ -72,8 +72,6 @@ print("10 Most Frequent Stopwords:")
 for word, freq in most_common_stopwords:
     print(f"{word}: {freq}")
 
-from spellchecker import SpellChecker
-
 # Initialize spell checker
 spell = SpellChecker()
 
