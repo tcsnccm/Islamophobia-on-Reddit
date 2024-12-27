@@ -1,13 +1,18 @@
-from pymongo import MongoClient
-from collections import Counter
 import nltk
 from nltk.corpus import stopwords
+from wordcloud import WordCloud
+from pymongo import MongoClient
+from collections import Counter
+from spellchecker import SpellChecker
 import string
 import matplotlib.pyplot as plt
-from wordcloud import WordCloud
-nltk.download('stopwords')  # Downloads the stopwords dataset
-nltk.download('punkt')      # Downloads the Punkt tokenizer data
-exit()                      # Exits the Python shell
+
+# Ensure NLTK data is downloaded only if not already present
+try:
+    stopwords.words('english')
+except LookupError:
+    nltk.download('stopwords')
+    nltk.download('punkt')
 
 # Connect to MongoDB
 client = MongoClient("mongodb+srv://tasneemsuboh:Mong01993@tasneemsuboh.l6oza.mongodb.net/?retryWrites=true&w=majority&appName=TasneemSuboh")
