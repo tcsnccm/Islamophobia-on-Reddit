@@ -5,7 +5,9 @@ from nltk.corpus import stopwords
 import string
 import matplotlib.pyplot as plt
 from wordcloud import WordCloud
-nltk.download('stopwords')
+nltk.download('stopwords')  # Downloads the stopwords dataset
+nltk.download('punkt')      # Downloads the Punkt tokenizer data
+exit()                      # Exits the Python shell
 
 # Connect to MongoDB
 client = MongoClient("mongodb+srv://tasneemsuboh:Mong01993@tasneemsuboh.l6oza.mongodb.net/?retryWrites=true&w=majority&appName=TasneemSuboh")
@@ -37,7 +39,7 @@ wordcloud = WordCloud(width=800, height=400, background_color='white').generate(
 plt.figure(figsize=(10, 6))
 plt.imshow(wordcloud, interpolation='bilinear')
 plt.axis('off')
-plt.show()
+plt.savefig("word_cloud.png")  # Save as an image
 
 # Extract words and frequencies for the chart
 words, frequencies = zip(*most_common_words)
@@ -48,7 +50,7 @@ plt.bar(words, frequencies, color='skyblue')
 plt.title('Top 10 Most Frequent Words')
 plt.xlabel('Words')
 plt.ylabel('Frequency')
-plt.show()
+plt.savefig("bar_chart.png")  # Save as an image
 
 # Load English stopwords
 stop_words = set(stopwords.words('english'))
