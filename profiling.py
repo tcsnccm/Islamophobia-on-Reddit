@@ -20,8 +20,10 @@ data = list(collection.find({}, {"title": 1, "body": 1, "_id": 0}))
 # Combine title and body of each post into one text field
 textual_data = " ".join([f"{doc.get('title', '')} {doc.get('body', '')}" for doc in data])
 
-# Use basic string splitting
-words = textual_data.split()
+# Remove punctuation and split into words
+translator = str.maketrans('', '', string.punctuation)
+cleaned_text = textual_data.translate(translator)
+words = cleaned_text.split()
 
 # Count word frequencies
 word_counts = Counter(words)
@@ -70,8 +72,11 @@ for word, freq in most_common_stopwords:
 # Initialize spell checker
 spell = SpellChecker()
 
+# Ignore non-alphabetic characters and filter out numbers and punctuation
+filtered_words = [word for word in words if word.isalpha()]
+
 # Identify misspelled words
-misspelled_words = spell.unknown(words)
+misspelled_words = spell.unknown(filtered_words)
 
 print("Potential Spelling Mistakes:")
 print(list(misspelled_words))
