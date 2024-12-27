@@ -18,7 +18,7 @@ collection = db["posts"]
 data = list(collection.find({}, {"title": 1, "body": 1, "_id": 0}))
 
 # Combine title and body of each post into one text field
-textual_data = " ".join([f"{doc.get('title', '')} {doc.get('body', '')}" for doc in data]
+textual_data = " ".join([f"{doc.get('title', '')} {doc.get('body', '')}" for doc in data])
 
 # Tokenize the text (split into words)
 words = nltk.word_tokenize(textual_data)
