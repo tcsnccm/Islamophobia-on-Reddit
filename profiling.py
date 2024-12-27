@@ -7,13 +7,6 @@ from spellchecker import SpellChecker
 import string
 import matplotlib.pyplot as plt
 
-# Ensure NLTK data is downloaded only if not already present
-try:
-    stopwords.words('english')
-except LookupError:
-    nltk.download('stopwords')
-    nltk.download('punkt')
-
 # Connect to MongoDB
 client = MongoClient("mongodb+srv://tasneemsuboh:Mong01993@tasneemsuboh.l6oza.mongodb.net/?retryWrites=true&w=majority&appName=TasneemSuboh")
 db = client["reddit_data"]
@@ -25,8 +18,8 @@ data = list(collection.find({}, {"title": 1, "body": 1, "_id": 0}))
 # Combine title and body of each post into one text field
 textual_data = " ".join([f"{doc.get('title', '')} {doc.get('body', '')}" for doc in data])
 
-# Tokenize the text (split into words)
-words = nltk.word_tokenize(textual_data)
+# Use basic string splitting
+words = textual_data.split()
 
 # Count word frequencies
 word_counts = Counter(words)
