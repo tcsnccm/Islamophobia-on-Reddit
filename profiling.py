@@ -31,6 +31,9 @@ cleaned_text = re.sub(r'\s+', ' ', cleaned_text)  # Remove extra whitespaces
 # Split words and process
 words = cleaned_text.split()
 
+# Normalize to lowercase for consistency
+words = [word.lower() for word in words]
+
 # Count word frequencies
 word_counts = Counter(words)
 
@@ -62,11 +65,11 @@ plt.savefig("bar_chart.png")  # Save as an image
 
 # Load English stopwords and expand the list
 stop_words = set(stopwords.words('english'))
-additional_stopwords = {'u', 'ur', 'lol', 'omg', 'btw', 'idk', 'im', 'dont'}  # Add more based on your analysis
+additional_stopwords = {'u', 'ur', 'lol', 'omg', 'btw', 'idk', 'im', 'dont', 'gotta', 'gonna', 'wanna'}  # Add more based on your analysis
 stop_words.update(additional_stopwords)
 
 # Count stopwords in the text
-stopword_counts = Counter([word.lower() for word in words if word.lower() in stop_words])
+stopword_counts = Counter([word for word in words if word in stop_words])
 
 # Get the total number of stopwords and the 10 most frequent ones
 total_stopwords = sum(stopword_counts.values())
@@ -81,7 +84,7 @@ for word, freq in most_common_stopwords:
 spell = SpellChecker()
 
 # Add common Reddit slang and abbreviations to the spell checker's dictionary
-additional_words = ['gonna', 'wanna', 'lol', 'brb', 'idk', 'btw', 'tbh']  # Expand this list as needed
+additional_words = ['gonna', 'wanna', 'lol', 'brb', 'idk', 'btw', 'tbh', 'thx', 'omg']  # Expand this list as needed
 spell.word_frequency.load_words(additional_words)
 
 # Ignore non-alphabetic characters and filter out numbers and punctuation
